@@ -1,0 +1,56 @@
+<section class="subhero">
+  <div class="wrap">
+    <p class="kicker" data-r><span class="chip">Da asporto</span></p>
+    <h1 class="h1s split"><span data-l="de">Zum <i>Mitnehmen</i></span><span data-l="en">To <i>take away</i></span></h1>
+    <p class="lead" data-r="2"><span data-l="de">Die ganze Karte zum Abholen. Gerichte auswählen, Abholzeit wählen, fertig. Pizza und Pasta gibt es auch glutenfrei.</span><span data-l="en">The whole menu to pick up. Choose your dishes, pick a time, done. Pizza and pasta are also available gluten-free.</span></p>
+  </div>
+</section>
+
+<section class="order" aria-label="Bestellen" data-label-en="Order">
+  <nav class="otoc" id="otoc" aria-label="Kapitel" data-label-en="Chapters"><div class="wrap">{{OTOC}}</div></nav>
+  <div class="wrap ogrid">
+    <div class="omenu" id="omenu">{{ORDER}}</div>
+    <aside class="cart" id="cart" aria-labelledby="cart-h">
+      <div class="cart-in">
+        <div class="cart-top">
+          <h2 id="cart-h"><span data-l="de">Ihre <i>Bestellung</i></span><span data-l="en">Your <i>order</i></span></h2>
+          <button type="button" class="x cart-x" id="cartClose" aria-label="Schließen" data-label-en="Close"><span aria-hidden="true">✕</span></button>
+        </div>
+        <p class="cart-empty" id="cartEmpty"><span data-l="de">Noch leer. Tippen Sie bei einem Gericht auf +.</span><span data-l="en">Still empty. Tap + next to a dish.</span></p>
+        <ul class="cart-list" id="cartList"></ul>
+        <div class="cart-opts" id="cartOpts">
+          <fieldset>
+            <legend><span data-l="de">Behälter</span><span data-l="en">Containers</span></legend>
+            <div class="segrow">
+            <label><input type="radio" name="box" value="vytal" checked> <span class="pill"><span data-l="de">Mehrweg · Vytal</span><span data-l="en">Reusable · Vytal</span></span></label>
+            <label><input type="radio" name="box" value="once"> <span class="pill"><span data-l="de">Einweg</span><span data-l="en">Single-use</span></span></label>
+            </div>
+          </fieldset>
+          <label class="pick"><span><span data-l="de">Abholung heute</span><span data-l="en">Pick-up today</span></span>
+            <select id="pickTime"></select>
+          </label>
+        </div>
+        <dl class="sum" id="cartSum">
+          <div><dt><span data-l="de">Gerichte</span><span data-l="en">Dishes</span></dt><dd id="sumDishes">0,00 €</dd></div>
+          <div><dt><span data-l="de">Behälter</span><span data-l="en">Containers</span> <small id="boxNote"></small></dt><dd id="sumBoxes">0,00 €</dd></div>
+          <div class="tot"><dt><span data-l="de">Gesamt</span><span data-l="en">Total</span></dt><dd id="sumTotal">0,00 €</dd></div>
+        </dl>
+        <button type="button" class="btn go" id="cartGo" disabled><span data-l="de">Bestellung abschließen</span><span data-l="en">Complete order</span></button>
+        <div class="done" id="cartDone" hidden>
+          <p class="done-h"><span data-l="de">Fast fertig.</span><span data-l="en">Almost done.</span></p>
+          <p><span data-l="de">Dieses Redesign nimmt noch keine Bestellungen entgegen. Bestellen Sie telefonisch mit dieser Übersicht oder über die bestehende Online-Bestellung.</span><span data-l="en">This redesign doesn't take orders yet. Order by phone using this summary, or through the existing online ordering.</span></p>
+          <div class="done-b">
+            <a class="btn" href="tel:+493413088880"><span data-l="de">Anrufen</span><span data-l="en">Call</span> 0341&nbsp;308888&#8209;0</a>
+            <a class="btn line" href="https://www.don-giovanni-leipzig.de/online-bestellen/" target="_blank" rel="noopener noreferrer"><span data-l="de">Online-Bestellung</span><span data-l="en">Online ordering</span> <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <p class="cart-fine"><span data-l="de">Preise in Euro inkl. MwSt. · Behälter je Gericht 2 € · Kartenzahlung möglich</span><span data-l="en">Prices in euros incl. VAT · €2 container per dish · cards accepted</span></p>
+      </div>
+    </aside>
+  </div>
+  <button type="button" class="cartbar" id="cartBar" aria-controls="cart" aria-expanded="false" hidden>
+    <span><b id="barCount">0</b> <span data-l="de">im Korb</span><span data-l="en">in basket</span></span>
+    <span id="barTotal">0,00 €</span>
+    <span><span data-l="de">Ansehen</span><span data-l="en">View</span> ↑</span>
+  </button>
+</section>

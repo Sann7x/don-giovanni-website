@@ -14,21 +14,40 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 TEST = sys.argv[4:] == ['test']
 SITE = 'https://www.don-giovanni-leipzig.de/'
 tpl = open(os.path.join(HERE, 'test-template.html' if TEST else 'template.html'), encoding='utf-8').read()
+tpl_raw = tpl
 menu = json.loads(subprocess.check_output(['node', os.path.join(HERE, 'menu.js')]))
 headjs = open(os.path.join(HERE, 'headjs.js'), encoding='utf-8').read().strip()
 pagejs = open(os.path.join(HERE, 'test-page.js' if TEST else 'page.js'), encoding='utf-8').read().strip()
-tpl = tpl.replace('{{MENU}}', menu['carta']).replace('{{TOC}}', menu['toc']).replace('{{PICS}}', menu['pics'])
-if TEST:  # 3D pizza: bundled by source/pizza3d (npm run build), inlined so the single file works offline
-    tpl = tpl.replace('{{PIZZA3D}}', open(os.path.join(HERE, 'pizza3d', 'pizza.min.js'), encoding='utf-8').read().strip().replace('</script', '<\\/script'))
-    tpl = tpl.replace('{{GLB}}', base64.b64encode(open(os.path.join(HERE, 'blender', 'pizza.glb'), 'rb').read()).decode())   # Blender model (source/blender)
-    tpl = tpl.replace('{{P3D}}', open(os.path.join(PHOTOS, 'p3d.html'), encoding='utf-8').read())   # photo layers from source/photo3d.py
-tpl = tpl.replace('{{HEADJS}}', headjs).replace('{{PAGEJS}}', pagejs)
+# Smooth scrolling: Lenis (MIT, darkroom.engineering), vendored in source/vendor and inlined so the strict CSP still holds.
+lenis = re.sub(r'//# sourceMappingURL=\S+', '', open(os.path.join(HERE, 'vendor', 'lenis.min.js'), encoding='utf-8').read()).strip()
+def fill(tpl):
+  tpl = tpl.replace('{{MENU}}', menu['carta']).replace('{{TOC}}', menu['toc']).replace('{{PICS}}', menu['pics']).replace('{{TEASER}}', menu.get('teaser', '')).replace('{{MCATS}}', menu.get('mcats', '')).replace('{{MIMGS}}', menu.get('mimgs', '')).replace('{{OTOC}}', menu.get('otoc', '')).replace('{{ORDER}}', menu.get('order', ''))
+  if TEST:  # 3D pizza: bundled by source/pizza3d (npm run build), inlined so the single file works offline
+      tpl = tpl.replace('{{PIZZA3D}}', open(os.path.join(HERE, 'pizza3d', 'pizza.min.js'), encoding='utf-8').read().strip().replace('</script', '<\\/script'))
+      tpl = tpl.replace('{{GLB}}', base64.b64encode(open(os.path.join(HERE, 'blender', 'pizza.glb'), 'rb').read()).decode())   # Blender model (source/blender)
+      tpl = tpl.replace('{{P3D}}', open(os.path.join(PHOTOS, 'p3d.html'), encoding='utf-8').read())   # photo layers from source/photo3d.py
+  tpl = tpl.replace('{{HEADJS}}', headjs).replace('{{PAGEJS}}', pagejs)
+  tpl = tpl.replace('{{LENIS}}', '/*! Lenis 1.3.4 | MIT License | darkroom.engineering */' + lenis.replace('</script', '<\\/script'))
+  return tpl
 
-FONT_FILES = {  # family, style, weight range, file
-    'bodoni-normal': ("Bodoni Moda", 'normal', '400 600', 'aFTQ7PxzY382XsXX63LUYJSKSKg.woff2'),
-    'bodoni-italic': ("Bodoni Moda", 'italic', '400 500', 'aFTS7PxzY382XsXX63LUYJSPeKrcWw.woff2'),
-    'hanken': ("Hanken Grotesk", 'normal', '400 600', 'ieVn2YZDLWuGJpnzaiwFXS9tYtpd59A.woff2'),
+# Pages: template.html is the shell (head, header, footer, menu sheet); source/pages/<name>.html fills <main>.
+# Sub pages skip the preloader (html.sub) and point their in-page links back to the home page.
+PAGES = ['index', 'haus', 'feiern', 'mitnehmen']
+def page(name):
+    body = open(os.path.join(HERE, 'pages', name + '.html'), encoding='utf-8').read()
+    t = tpl_raw.replace('{{MAIN}}', body)
+    if name != 'index':
+        t = t.replace('<html lang="de"', '<html class="sub" lang="de"', 1)
+        t = re.sub(r'href="#(speisekarte|besuch)"', r'href="index.html#\1"', t)
+        t = t.replace('<a class="mark" href="#main"', '<a class="mark" href="index.html"')
+    return fill(t)
+
+FONT_FILES = {  # family, style, weight range, file (all SIL OFL 1.1)
+    'serif-italic': ("Instrument Serif", 'italic', '400', 'instrument-serif-italic.woff2'),
+    'sans': ("Inter Tight", 'normal', '400 600', 'inter-tight.woff2'),
 }
+
+
 def font_css(url_for):
     return '\n'.join(
         f"@font-face{{font-family:'{fam}';font-style:{st};font-weight:{wt};font-display:swap;src:url({url_for(k, f)}) format('woff2')}}"
@@ -79,12 +98,14 @@ def data_uri(p):
 def font_data(k, f):
     return 'data:font/woff2;base64,' + base64.b64encode(open(os.path.join(FONTS, f), 'rb').read()).decode()
 
-pv = tpl.replace('{{FONTS}}', font_css(font_data))
-pv = pv.replace('{{OGIMAGE}}', '').replace('{{PRELOAD}}', '')
-pv = pv.replace('{{ICON}}', f'<link rel="icon" href="{data_uri("2019/07/logo_footer-transp_gold3-1.png")[0]}">')
-pv = img_tags(pv, lambda p, t: 'src="%s" width="%d" height="%d"' % (data_uri(p)[0], *data_uri(p)[1]))
-pv = finish(pv, "default-src 'none'; img-src data:; font-src data:" + ("; connect-src https://docs.google.com https://*.googleusercontent.com; frame-src https://maps.google.com https://www.google.com" if TEST else ''))
-open(os.path.join(OUT, 'test.html' if TEST else 'index.html'), 'w', encoding='utf-8').write(pv)
+for name in (['index'] if TEST else PAGES):
+    tpl = page(name) if not TEST else fill(tpl_raw)
+    pv = tpl.replace('{{FONTS}}', font_css(font_data))
+    pv = pv.replace('{{OGIMAGE}}', '').replace('{{PRELOAD}}', '')
+    pv = pv.replace('{{ICON}}', f'<link rel="icon" href="{data_uri("2019/07/logo_footer-transp_gold3-1.png")[0]}">')
+    pv = img_tags(pv, lambda p, t: 'src="%s" width="%d" height="%d"' % (data_uri(p)[0], *data_uri(p)[1]))
+    pv = finish(pv, "default-src 'none'; img-src data:; font-src data:" + ("; connect-src https://docs.google.com https://*.googleusercontent.com; frame-src https://maps.google.com https://www.google.com" if TEST else ''))
+    open(os.path.join(OUT, 'test.html' if TEST else name + '.html'), 'w', encoding='utf-8').write(pv)
 if TEST:
     print('test.html MB', round(len(pv) / 1e6, 2)); sys.exit()
 
@@ -125,15 +146,19 @@ hero = load('2019/07/FraukeDirk_0666-2-1.jpg').convert('RGB')
 r = 1200 / hero.width; hero = hero.resize((1200, round(hero.height * r)))
 top = (hero.height - 630) // 2; hero.crop((0, top, 1200, top + 630)).save(os.path.join(site, 'assets/img/share.jpg'), 'JPEG', quality=82, optimize=True)
 
-pr = tpl.replace('{{FONTS}}', font_css(lambda k, f: f'assets/fonts/{k}.woff2'))
-pr = pr.replace('{{OGIMAGE}}', f'<meta property="og:image" content="{SITE}assets/img/share.jpg">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n')
-pr = pr.replace('{{PRELOAD}}', '<link rel="preload" href="assets/fonts/bodoni-normal.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="preload" href="assets/fonts/hanken.woff2" as="font" type="font/woff2" crossorigin>\n')
-pr = img_tags(pr, prod_attrs)
-pr = pr.replace('{{ICON}}', '<link rel="icon" href="%s">' % webp('2019/07/logo_footer-transp_gold3-1.png')[0][0][0])
-pr = finish(pr, "default-src 'self'; img-src 'self'; font-src 'self'")
-open(os.path.join(site, 'index.html'), 'w', encoding='utf-8').write(pr)
+for name in PAGES:
+    tpl = page(name)
+    pr = tpl.replace('{{FONTS}}', font_css(lambda k, f: f'assets/fonts/{k}.woff2'))
+    pr = pr.replace('{{OGIMAGE}}', f'<meta property="og:image" content="{SITE}assets/img/share.jpg">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n')
+    pr = pr.replace('{{PRELOAD}}', '<link rel="preload" href="assets/fonts/serif-italic.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="preload" href="assets/fonts/sans.woff2" as="font" type="font/woff2" crossorigin>\n')
+    pr = img_tags(pr, prod_attrs)
+    pr = pr.replace('{{ICON}}', '<link rel="icon" href="%s">' % webp('2019/07/logo_footer-transp_gold3-1.png')[0][0][0])
+    pr = finish(pr, "default-src 'self'; img-src 'self'; font-src 'self'")
+    open(os.path.join(site, name + '.html'), 'w', encoding='utf-8').write(pr)
+
 shutil.copy(os.path.join(HERE, 'htaccess.txt'), os.path.join(site, '.htaccess'))
-for f in ('bodoni-OFL.txt', 'hanken-OFL.txt'):  # SIL OFL 1.1 requires the licence to travel with the fonts
+shutil.copy(os.path.join(HERE, 'vendor', 'lenis-LICENSE.txt'), os.path.join(site, 'assets', 'lenis-LICENSE.txt'))
+for f in ('instrument-serif-OFL.txt', 'inter-tight-OFL.txt'):  # SIL OFL 1.1 requires the licence to travel with the fonts
     shutil.copy(os.path.join(HERE, f), os.path.join(site, 'assets/fonts', f))
 
 tot = sum(os.path.getsize(os.path.join(dp, f)) for dp, _, fs in os.walk(site) for f in fs)
