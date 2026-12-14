@@ -1,0 +1,7 @@
+{
+  "name": "dg-pizza3d",
+  "private": true,
+  "scripts": { "build": "esbuild pizza.js --bundle --minify --format=iife --target=es2019 --legal-comments=none --outfile=pizza.min.js" },
+  "dependencies": { "three": "0.187.0" },
+  "devDependencies": { "esbuild": "*" }
+}

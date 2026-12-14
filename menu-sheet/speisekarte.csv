@@ -1,0 +1,59 @@
+﻿Kategorie,Untergruppe (DE),Untergruppe (EN),Gericht,Beschreibung (DE),Beschreibung (EN),Preis,Hinweis
+Antipasti,,,Carpaccio Tartufato,"Carpaccio vom rohen Rinderfilet, marinierte Steinpilze, schwarzer Albatrüffel, geröstetes Knoblauchbrot","Raw beef fillet carpaccio, marinated porcini, black Alba truffle, toasted garlic bread","16,90",
+Antipasti,,,Bruschetta Tradizionale,"Geröstetes Brot, Tomaten, Oregano, Knoblauch, Olivenöl, Basilikum","Toasted bread, tomatoes, oregano, garlic, olive oil, basil","6,90",vegetarisch
+Antipasti,,,Bruschetta Caperino,"Geröstetes Brot, Ricotta-Ziegenkäsecreme, sonnengetrocknete confierte Tomaten, Olivenöl Extra Vergine, Basilikum","Toasted bread, ricotta and goat cheese cream, confit sun-dried tomatoes, extra virgin olive oil, basil","7,90",vegetarisch
+Antipasti,,,Scampi in Padella,"½ Dutzend Garnelen in Knoblauch geschwenkt, Crème fraîche, geröstetes Ciabatta","Half a dozen prawns tossed in garlic, crème fraîche, toasted ciabatta","12,90",
+Antipasti,,,Insalata Caprese,"Mozzarella 125 g, Strauchtomaten, Olivenöl Extra Vergine, Basilikum","Mozzarella (125 g), vine tomatoes, extra virgin olive oil, basil","8,90",vegetarisch
+Antipasti,,,Prosciutto e Melone,"Duett von der Honigmelone, Parmaschinken, Oliven","Honeydew melon, Parma ham, olives","8,90",
+Antipasti,,,Antipasti per Due,"Zum Teilen für zwei: Parmaschinken, Honigmelone, Mozzarella, Tomaten, Artischocken, Auberginen, Zucchini, Schafskäse, Oliven, getrocknete Tomaten, Pizzabrot Rosmarin","A sharing board for two: Parma ham, honeydew melon, mozzarella, tomatoes, artichokes, aubergine, courgette, feta, olives, sun-dried tomatoes, rosemary pizza bread","25,00",
+Antipasti,,,La Belle Cerignola,Zweierlei exklusive Oliven aus Cerignola in Apulien,Two exclusive olive varieties from Cerignola in Apulia,"7,90",vegetarisch
+Antipasti,,,Pizzabrot,"Nr. 1 Knoblauch, Tomate · Nr. 2 Bianco, Olivenöl, Rosmarin · Nr. 3 Peperoni, Tomate, scharf","No. 1 garlic, tomato · No. 2 bianco, olive oil, rosemary · No. 3 hot pepper, tomato","6,90",vegetarisch
+Antipasti,,,Zuppa di Pomodoro,"San-Marzano-Tomatensuppe, Knoblauch, Olivenöl, Croutons, Basilikum, Parmesan","San Marzano tomato soup, garlic, olive oil, croutons, basil, parmesan","6,90",Marilùs Empfehlung
+Antipasti,,,Pane Extra,Extra Steinofenbrot,Extra stone-oven bread,"3,00",vegetarisch
+Insalate,,,Insalata Caesar,"Römersalat, Eisbergsalat, Caesar-Dressing, Parmesan, Croutons, Gurke. Mit gegrillter Hähnchenbrust oder 6 Garnelen +6 €","Romaine and iceberg, Caesar dressing, parmesan, croutons, cucumber. With grilled chicken breast or six prawns +€6","11,90",
+Insalate,,,Insalata Contadina,"Knackige Salatvariation, Schafskäse, rote Zwiebeln, Paprika, Gurke, Tomaten, Oliven","Crisp mixed leaves, feta, red onion, peppers, cucumber, tomatoes, olives","10,90",vegetarisch
+Pizza,Vegetarisch,Vegetarian,Margherita,"San Marzano, Fior di Latte, Basilikum","San Marzano, fior di latte, basil","12,50",
+Pizza,Vegetarisch,Vegetarian,Funghi,Champignons,Mushrooms,"13,90",
+Pizza,Vegetarisch,Vegetarian,Spinaci,"Blattspinat, Knoblauch","Leaf spinach, garlic","14,90",
+Pizza,Vegetarisch,Vegetarian,Broccoli & Gorgonzola,"Brokkoli, Gorgonzola","Broccoli, gorgonzola","15,90",
+Pizza,Vegetarisch,Vegetarian,Crudaiola,"Cherrytomaten, Parmesan, Rucola","Cherry tomatoes, parmesan, rocket","16,90",
+Pizza,Vegetarisch,Vegetarian,Vegetaria,"Artischockenherzen, Champignons, Brokkoli, Paprika, rote Zwiebeln, Oliven","Artichoke hearts, mushrooms, broccoli, peppers, red onion, olives","16,90",
+Pizza,Klassiker,Classics,Salami,Mailänder Salami,Milano salami,"13,90",
+Pizza,Klassiker,Classics,Siciliana,"Prosciutto Cotto, Champignons","Prosciutto cotto, mushrooms","14,90",
+Pizza,Klassiker,Classics,Don Giovanni,"Prosciutto Cotto, Champignons, rote Paprika, Sardellen","Prosciutto cotto, mushrooms, red peppers, anchovies","15,90",Haus
+Pizza,Klassiker,Classics,Capricciosa,"Prosciutto Cotto, Champignons, Artischockenherzen, Oliven","Prosciutto cotto, mushrooms, artichoke hearts, olives","15,90",
+Pizza,Klassiker,Classics,4 Stagioni,"Prosciutto Cotto, Champignons, rote Paprika, schwarze Oliven","Prosciutto cotto, mushrooms, red peppers, black olives","15,90",
+Pizza,Klassiker,Classics,Inferno,"Spianata Piccante, scharfe Salami, scharfe Peperoni, Knoblauch","Spianata piccante, hot salami, hot peppers, garlic","16,90",scharf
+Pizza,Klassiker,Classics,Parma,"Parmaschinken, Rucola, Pepe Nero","Parma ham, rocket, black pepper","17,90",
+Pizza,Pizza Bianca · ohne Tomaten,Pizza bianca · no tomato,Burratina,"Fior di Latte, halbgetrocknete Tomaten, Zucchini, Zucchini-Chips, Burratacreme, Basilikum","Fior di latte, semi-dried tomatoes, courgette, courgette chips, burrata cream, basil","18,90",
+Pizza,Pizza Bianca · ohne Tomaten,Pizza bianca · no tomato,Affumicata,"Fior di Latte, geräucherter Mozzarella, Hot Honey, Zucchini-Chips, kandierte Walnüsse","Fior di latte, smoked mozzarella, hot honey, courgette chips, candied walnuts","18,90",
+Pizza,Pizza Bianca · ohne Tomaten,Pizza bianca · no tomato,Degli Amici,"Fior di Latte, Hähnchenbrust in Spicy-Thymian-Honig-Marinade, Knoblauch, Champignons, BBQ, rote Zwiebeln","Fior di latte, chicken in a spicy thyme-honey marinade, garlic, mushrooms, BBQ, red onion","18,90",
+Pizza,Frutti di Mare,Frutti di mare,Tonno,"Thunfisch, rote Zwiebeln","Tuna, red onion","15,90",
+Pizza,Frutti di Mare,Frutti di mare,Salmone e Burrata,"Rosa Lachsfilet, Brokkoli, Burratacreme","Pink salmon fillet, broccoli, burrata cream","16,90",
+Pizza,Frutti di Mare,Frutti di mare,Scampi e Spinaci,"Garnelen, Blattspinat, Knoblauch","Prawns, leaf spinach, garlic","17,90",
+Pizza,Calzone,Calzone,Calzone,Im Steinofen gebackene Teigtasche: Prosciutto mit Ei · Salami mit Champignons · Tonno mit Zwiebeln,Folded and baked in the stone oven: prosciutto with egg · salami with mushrooms · tuna with onion,"14,90",
+Pizza,,,,"Extras je 2 €: Knoblauch, Peperoni, Kapern, Champignons, rote Zwiebeln, Salami, Schinken, Mozzarella, Oliven, Paprika, gekochtes Ei. Je 4 €: Artischocken, Gorgonzola, Parmesan, Rucola, Parmaschinken, Sardellen, Thunfisch, scharfe Salami, Blattspinat, Cherrytomaten. Glutenfreie Pizza +5 € · veganer Käse +2 €.","Extras €2 each: garlic, hot peppers, capers, mushrooms, red onion, salami, ham, mozzarella, olives, bell pepper, boiled egg. €4 each: artichokes, gorgonzola, parmesan, rocket, Parma ham, anchovies, tuna, hot salami, spinach, cherry tomatoes. Gluten-free base +€5 · vegan cheese +€2.",,
+Pasta,,,Spaghetti Carbonara Don Gio Style,"Spaghetti, Prosciutto Cotto, Zwiebeln, Sahne, Pancetta-Crumble, Parmesanflocken","Spaghetti, prosciutto cotto, onion, cream, pancetta crumble, parmesan shavings","14,90",Haus
+Pasta,,,Gnocchi Gorgonzola e Spinaci,"Kartoffel-Gnocchi, Gorgonzolakäserahm, Blattspinat, Parmigiano","Potato gnocchi, gorgonzola cream, leaf spinach, parmigiano","14,90",
+Pasta,,,Spaghetti Bolognese,"Spaghetti, 100 % Rinderhack-Bolognese, San-Marzano-Tomatensugo, Parmigiano","Spaghetti, 100% beef bolognese, San Marzano tomato sugo, parmigiano","15,90",
+Pasta,,,Rigatoni alla Puttanesca,"Rigatoni, Knoblauch, Sardellen, Peperoni, Oliven, Kapern, San-Marzano-Tomaten","Rigatoni, garlic, anchovies, chilli, olives, capers, San Marzano tomatoes","15,90",
+Pasta,,,Tagliatelle Tartufato,"Bandnudeln, Steinpilze, Crème fraîche, schwarzer Albatrüffel, Parmigiano","Ribbon pasta, porcini, crème fraîche, black Alba truffle, parmigiano","19,90",Marilùs Empfehlung
+Pasta,Al Forno · aus dem Ofen,Al forno · from the oven,Rigatoni al Forno,"Rigatoni, Schinken, Zwiebeln, Tomatensugo, Sahne, mit Mozzarella überbacken","Rigatoni, ham, onion, tomato sugo, cream, baked with mozzarella","15,90",
+Pasta,Al Forno · aus dem Ofen,Al forno · from the oven,Gnocchi alla Sorrentina,"Kartoffel-Gnocchi, Basilikum, Tomatensugo, mit Mozzarella überbacken","Potato gnocchi, basil, tomato sugo, baked with mozzarella","15,90",
+Pasta,Al Forno · aus dem Ofen,Al forno · from the oven,Tortelloni al Forno,"Teigtaschen mit Ricotta und Spinat, Tomatensugo, Gorgonzola, Mozzarella","Ricotta and spinach tortelloni, tomato sugo, gorgonzola, mozzarella","15,90",
+Pasta,Al Forno · aus dem Ofen,Al forno · from the oven,Lasagne al Forno,"Hausgemacht, 100 % Rinderhack-Bolognese, Tomatensugo, mit Mozzarella überbacken","Homemade, 100% beef bolognese, tomato sugo, baked with mozzarella","15,90",
+Pasta,,,,Parmigiano +3 € · glutenfreie Pasta +5 €,Parmigiano +€3 · gluten-free pasta +€5,,
+Carne & Pesce,Carne · Fleisch,Carne · meat,Pollo al Gorgonzola,"Hähnchensteak vom Grill, Kartoffel-Gnocchi, Blattspinat, Gorgonzolakäserahm","Grilled chicken steak, potato gnocchi, leaf spinach, gorgonzola cream","17,90",
+Carne & Pesce,Carne · Fleisch,Carne · meat,Pollo Cattivo,"Hähnchen sous-vide, leicht pikant mariniert, Grillgemüse, Pommes Julienne, Spicy Mayo","Sous-vide chicken, lightly spicy marinade, grilled vegetables, julienne fries, spicy mayo","18,90",
+Carne & Pesce,Carne · Fleisch,Carne · meat,Piccata alla Milanese,"Hähnchensteak im Parmesan-Ei-Mantel, Spaghetti Napoli, Parmigiano","Chicken steak in a parmesan-egg crust, spaghetti napoli, parmigiano","18,90",
+Carne & Pesce,Carne · Fleisch,Carne · meat,Bistecca di Manzo,"Uruguayisches Rumpsteak vom Grill (ca. 200 g), Bandnudeln, Steinpilze, Crème fraîche, schwarzer Albatrüffel, Parmigiano","Grilled Uruguayan rump steak (approx. 200 g), ribbon pasta, porcini, crème fraîche, black Alba truffle, parmigiano","32,90",
+Carne & Pesce,Pesce · Fisch,Pesce · fish,Tagliatelle al Salmone,"Bandnudeln, rosa Lachsfilet, Brokkoli, Crème fraîche, rosa Pfefferbeeren","Ribbon pasta, pink salmon fillet, broccoli, crème fraîche, pink peppercorns","19,90",
+Carne & Pesce,Pesce · Fisch,Pesce · fish,Scampi con Aglio,"Bandnudeln, 1 Dutzend Garnelen, Olivenöl, Knoblauch, Kirschtomaten, Vino Bianco","Ribbon pasta, a dozen prawns, olive oil, garlic, cherry tomatoes, white wine","19,90",
+Carne & Pesce,Pesce · Fisch,Pesce · fish,Scampi e Burrata,"Nudelspezialität, 1 Dutzend Garnelen, Knoblauch, Pistazien, Burratacreme","Pasta speciality, a dozen prawns, garlic, pistachios, burrata cream","22,90",
+Carne & Pesce,Pesce · Fisch,Pesce · fish,Salmone al Forno,"Nach dem Rezept von Michele Natale: rosa Lachsfilet, Grillgemüse, Crème fraîche, in der Folie im Ofen gebacken","Michele Natale’s recipe: pink salmon fillet, grilled vegetables, crème fraîche, baked in foil","22,90",
+Dolci,,,Tiramisu,"Nach dem Rezept von Nonna Lucia: Biskuit, Mascarponecreme, Espresso, Amaretto, Früchte","Nonna Lucia’s recipe: sponge, mascarpone cream, espresso, amaretto, fruit","8,90",Haus
+Dolci,,,Don Giovanni Cheesecake,"Mascarpone-Cheesecake, Keks-Crumble, Erdbeerspiegel","Mascarpone cheesecake, biscuit crumble, strawberry coulis","8,90",
+Dolci,,,Crema Catalana,Gebrannte Vanillecreme mit Zitrone,Burnt vanilla cream with lemon,"8,90",
+Dolci,,,Panna Cotta,"Vanillecreme mit Tonkabohne, Erdbeerspiegel, Minze","Vanilla cream with tonka bean, strawberry coulis, mint","6,90",
+Dolci,,,Sorbetto al Limone,"Zitronensorbet, Prosecco, Minze · laktosefrei, glutenfrei","Lemon sorbet, prosecco, mint · lactose-free, gluten-free","6,90",
+Dolci,,,Affogato,Espresso auf Vanilleeis,Espresso over vanilla ice cream,"5,90",
