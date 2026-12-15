@@ -91,7 +91,7 @@ def data_uri(p):
         if p.endswith('.png'):
             im.thumbnail((200, 300)); im.save(buf, 'PNG', optimize=True); mime = 'image/png'
         else:
-            w = 2000 if 'FraukeDirk_0666' in p else 1400
+            w = 2000 if ('FraukeDirk_0666' in p or 'gastraum-brunnen' in p) else 1400
             im = im.convert('RGB'); im.thumbnail((w, w)); im.save(buf, 'JPEG', quality=76, optimize=True, progressive=True); mime = 'image/jpeg'
         cache[p] = (f'data:{mime};base64,' + base64.b64encode(buf.getvalue()).decode(), im.size)
     return cache[p]
@@ -124,7 +124,7 @@ def webp(p):
         im.thumbnail((200, 300)); fn = f'assets/img/{name}.png'
         im.save(os.path.join(site, fn), 'PNG', optimize=True)
         made[p] = ([(fn, im.size)], im.size); return made[p]
-    im = im.convert('RGB'); widths = [800, 1920] if 'FraukeDirk_0666' in p else [640, 1280]
+    im = im.convert('RGB'); widths = [800, 1280, 1920, 2560] if ('FraukeDirk_0666' in p or 'gastraum-brunnen' in p) else [640, 1280]
     out = []
     for w in widths:
         v = im.copy(); v.thumbnail((w, w)); fn = f'assets/img/{name}-{v.size[0]}.webp'
@@ -142,7 +142,7 @@ def prod_attrs(p, t):
     srcset = ', '.join(f'{fn} {sz[0]}w' for fn, sz in variants)
     return 'src="%s" srcset="%s" sizes="%s" width="%d" height="%d" decoding="async"' % (variants[-1][0], srcset, sizes_for(t), w, h)
 # share image for link previews: 1200x630 crop of the hero
-hero = load('2019/07/FraukeDirk_0666-2-1.jpg').convert('RGB')
+hero = load('2026/12/gastraum-brunnen.jpg').convert('RGB')
 r = 1200 / hero.width; hero = hero.resize((1200, round(hero.height * r)))
 top = (hero.height - 630) // 2; hero.crop((0, top, 1200, top + 630)).save(os.path.join(site, 'assets/img/share.jpg'), 'JPEG', quality=82, optimize=True)
 
