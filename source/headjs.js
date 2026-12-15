@@ -1,2 +1,2 @@
-(function(){var r=document.documentElement;r.classList.add('js');try{var l=localStorage.getItem('dg-lang');if(l==='de'||l==='en'){r.dataset.lang=l;r.lang=l}}catch(e){}})();
+(function(){var r=document.documentElement;r.classList.add('js');try{var l=localStorage.getItem('dg-lang');if(l!=='de'&&l!=='en'){var n=(navigator.languages&&navigator.languages[0])||navigator.language||'de';l=/^de\b/i.test(n)?'de':'en'}r.dataset.lang=l;r.lang=l}catch(e){}})();
 (function(){try{var r=document.documentElement;if(r.classList.contains('sub')||matchMedia('(prefers-reduced-motion: reduce)').matches)return;r.classList.add('boot');setTimeout(function(){r.classList.remove('boot','b1','b2','b3','b4')},8000)}catch(e){}})();

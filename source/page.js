@@ -202,18 +202,27 @@ function stagePaint(){
   if(!stageRaf)stageRaf=requestAnimationFrame(stageTick);
 }
 function stageTick(){
-  var d=stageAim-stageP;stageP=Math.abs(d)<.001?stageAim:stageP+d*(REDUCE?1:.085);
+  var d=stageAim-stageP;stageP=Math.abs(d)<.001?stageAim:stageP+d*(REDUCE?1:LITE?.2:.085);
   stageDraw(stageP);stageRaf=Math.abs(stageAim-stageP)>.001?requestAnimationFrame(stageTick):0;
 }
+// phones: no per-frame colour filters (the fade is opacity only), quicker follow, far pictures skipped entirely
+var LITE=matchMedia('(max-width: 820px), (pointer: coarse)').matches,stageR=0,stageLast=[];
+function stageSize(){var ph=mis[0].offsetHeight,STEP=.62;stageR=(ph+28)/(2*Math.sin(STEP/2));stageLast=[]}
+addEventListener('resize',function(){stageSize();stageDraw(stageP)});
 function stageDraw(p){
   // the drum: pictures sit on a cylinder that rolls toward the viewer. The current one faces front; the one
-  // before has rolled down and away (smaller, darker), the next waits above. Rectangles stay square-on.
-  var H=mright.clientHeight,ph=mis[0].offsetHeight,STEP=.62,R=(ph+28)/(2*Math.sin(STEP/2));  // radius so neighbours keep a ~28px gap
+  // before has rolled up and away (smaller, darker), the next waits below. Rectangles stay square-on.
+  if(!stageR)stageSize();
+  var R=stageR,STEP=.62;
   mis.forEach(function(el,i){
-    var d=p-i,ad=Math.abs(d),a=d*STEP;  // next picture rises from below, the previous rolls away upward
-    var op=ad<1?1-.78*ad:Math.max(0,.22*(2-ad)),sc=1-.22*Math.min(1,ad);
-    el.style.transform='translateZ('+(-R).toFixed(1)+'px) rotateX('+(a*57.2958).toFixed(2)+'deg) translateZ('+R.toFixed(1)+'px) scale('+sc.toFixed(3)+')';
-    el.style.opacity=op.toFixed(3);el.style.filter=ad>.05?'brightness('+(1-.5*Math.min(1,ad)).toFixed(2)+') saturate('+(1-.5*Math.min(1,ad)).toFixed(2)+')':'';
+    var d=p-i,ad=Math.abs(d);
+    if(ad>=2){if(stageLast[i]!=='off'){el.style.visibility='hidden';stageLast[i]='off'}return}
+    var a=d*STEP,op=ad<1?1-.78*ad:.22*(2-ad),sc=1-.22*Math.min(1,ad),
+        t='translateZ('+(-R).toFixed(1)+'px) rotateX('+(a*57.2958).toFixed(2)+'deg) translateZ('+R.toFixed(1)+'px) scale('+sc.toFixed(3)+')',
+        o=op.toFixed(3),key=t+o;
+    if(stageLast[i]===key)return;
+    stageLast[i]=key;el.style.visibility='';el.style.transform=t;el.style.opacity=o;
+    if(!LITE)el.style.filter=ad>.05?'brightness('+(1-.5*Math.min(1,ad)).toFixed(2)+') saturate('+(1-.5*Math.min(1,ad)).toFixed(2)+')':'';
     el.style.zIndex=String(100-Math.round(ad*10));
   });
   var cur=Math.round(p);
