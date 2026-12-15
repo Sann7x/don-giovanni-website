@@ -144,7 +144,7 @@ save('p3-parm-h.webp', cv2.resize(nd.gaussian_filter(np.clip(heap * .8 + .1, 0, 
 html = []
 for name, mask, extra in [('dough', A, ''), ('cheese', cheese_a, ''), ('rocket', rock_a, ''), ('parm', pm, '')]:
     html.append(f'<img data-k="{name}" src="{{{{IMG:p3-{name}.webp}}}}" alt="">')
-for k in ():   # height and normal maps feed the Blender build only
+for k in ('cheese-n',):   # the cheese normal map also goes to the page (relief when opened); the others feed the Blender build only
     html.append(f'<img data-k="{k}" src="{{{{IMG:p3-{k}.webp}}}}" alt="">')
 tl, tn = nd.label(tom); i = 0
 for k in range(1, tn + 1):

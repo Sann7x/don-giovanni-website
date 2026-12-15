@@ -44,7 +44,7 @@ if(mb){
     if(!hdr.classList.contains('open'))return;
     // Unlock scrolling first, then jump; jumping while the page is locked lands in the wrong place.
     var t=document.getElementById(a.getAttribute('href').slice(1));e.preventDefault();closeMenu(false);
-    if(t){t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});history.pushState(null,'',a.getAttribute('href'))}
+    if(t){if(window.__lenis)(window.__lenis.start(),window.__lenis.scrollTo(t,{duration:1.2,force:true}));else t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});history.pushState(null,'',a.getAttribute('href'))}
   })});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMenu(true)});
   matchMedia('(min-width:1041px)').addEventListener('change',function(q){if(q.matches)closeMenu(false)});

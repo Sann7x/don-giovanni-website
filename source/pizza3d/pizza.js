@@ -6,7 +6,7 @@
 // lag, overshoot, settle, get flung by fast scrolling and float while open. Pointer/device tilt orbits the camera.
 import {
   WebGLRenderer, Scene, PerspectiveCamera, Group, Mesh, Vector3, Color, Box3,
-  MeshStandardMaterial, MeshPhysicalMaterial, Texture, SRGBColorSpace,
+  MeshStandardMaterial, MeshPhysicalMaterial, Texture, SRGBColorSpace, NoColorSpace,
   DirectionalLight, HemisphereLight, PMREMGenerator, PCFShadowMap, NoToneMapping, MathUtils
 } from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
@@ -76,6 +76,7 @@ async function buildScene(fig, srcs, renderer, model) {
   const part = name => { const o = model.getObjectByName(name); const g = new Group(); const box = new Box3().setFromObject(o);
     if (name.startsWith('tom')) box.getCenter(g.position); g.updateMatrixWorld(); g.attach(o); return g; };   // tomatoes pivot round their own centre
   const doughTex = tex('dough'), cheeseMat = photoMat(tex('cheese'), { roughness: .5 }, MeshPhysicalMaterial);
+  const cn = by('cheese-n'); if (cn) { const t = tex('cheese-n'); t.colorSpace = NoColorSpace; cheeseMat.normalMap = t; cheeseMat.normalScale.set(1.2, -1.2); }   // relief from source/photo3d.py
   cheeseMat.sheen = .35; cheeseMat.sheenColor = new Color(0xfff3d0); cheeseMat.sheenRoughness = .5;
   const mats = { dough_top: photoMat(doughTex, { roughness: .86 }), dough_under: photoMat(doughTex, { roughness: .9, color: new Color(1, .96, .88) }),
     cheese: cheeseMat, rocket: photoMat(tex('rocket'), { roughness: .62, side: 2 }), parm: photoMat(tex('parm'), { roughness: .7 }) };
@@ -122,7 +123,7 @@ async function buildScene(fig, srcs, renderer, model) {
     const elev = MathUtils.lerp(89.5, 33, e) + el.x * e, azim = MathUtils.lerp(0, -18, e) + az.x, ty = MathUtils.lerp(.04, .86, e);
     const er = MathUtils.degToRad(Math.min(89.5, elev)), ar = MathUtils.degToRad(azim), dist = MathUtils.lerp(5.1, 6.7, e) * (wide.matches ? 1 : MathUtils.lerp(.84, 1.15, e));
     camera.position.set(Math.sin(ar) * Math.cos(er) * dist, ty + Math.sin(er) * dist, Math.cos(ar) * Math.cos(er) * dist); camera.lookAt(0, ty, 0);
-    uAo.value = e; const k = 1 - .38 * e; baked.forEach(m => { m.emissiveIntensity = BAKED * k * (m.map && m.clearcoat ? .9 : 1); });
+    uAo.value = e; const k = 1 - .38 * e; baked.forEach(m => { m.emissiveIntensity = BAKED * (m === cheeseMat ? 1 - .58 * e : k) * (m.map && m.clearcoat ? .9 : 1); });   // cheese leans more on real light so its relief shows
     key.intensity = (KEY + BAKED * (1 - k) * .75) * Math.PI / Math.sin(MathUtils.degToRad(62));
     if (glow) { glow.style.opacity = (.35 + .65 * e).toFixed(3); glow.style.transform = 'scale(' + (.85 + .25 * e).toFixed(3) + ')'; }
   }

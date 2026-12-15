@@ -20,6 +20,7 @@ pagejs = open(os.path.join(HERE, 'test-page.js' if TEST else 'page.js'), encodin
 tpl = tpl.replace('{{MENU}}', menu['carta']).replace('{{TOC}}', menu['toc']).replace('{{PICS}}', menu['pics'])
 if TEST:  # 3D pizza: bundled by source/pizza3d (npm run build), inlined so the single file works offline
     tpl = tpl.replace('{{PIZZA3D}}', open(os.path.join(HERE, 'pizza3d', 'pizza.min.js'), encoding='utf-8').read().strip().replace('</script', '<\\/script'))
+    tpl = tpl.replace('{{SMOOTH}}', open(os.path.join(HERE, 'pizza3d', 'smooth.min.js'), encoding='utf-8').read().strip().replace('</script', '<\\/script'))   # Lenis smooth scrolling
     tpl = tpl.replace('{{GLB}}', base64.b64encode(open(os.path.join(HERE, 'blender', 'pizza.glb'), 'rb').read()).decode())   # Blender model (source/blender)
     tpl = tpl.replace('{{P3D}}', open(os.path.join(PHOTOS, 'p3d.html'), encoding='utf-8').read())   # photo layers from source/photo3d.py
 tpl = tpl.replace('{{HEADJS}}', headjs).replace('{{PAGEJS}}', pagejs)
@@ -70,12 +71,23 @@ def data_uri(p):
             cache[p] = ('data:image/webp;base64,' + base64.b64encode(open(os.path.join(PHOTOS, p), 'rb').read()).decode(), im.size)
             return cache[p]
         if p.endswith('.png'):
-            im.thumbnail((200, 300)); im.save(buf, 'PNG', optimize=True); mime = 'image/png'
+            im.thumbnail((340, 500) if TEST else (200, 300)); im.save(buf, 'PNG', optimize=True); mime = 'image/png'
         else:
             w = 2000 if 'FraukeDirk_0666' in p else 1400
-            im = im.convert('RGB'); im.thumbnail((w, w)); im.save(buf, 'JPEG', quality=76, optimize=True, progressive=True); mime = 'image/jpeg'
+            im = im.convert('RGB'); im.thumbnail((w, w))
+            if TEST and 'dzg' not in p: im = grade(im)   # never regrade the DZG certification mark
+            im.save(buf, 'JPEG', quality=76, optimize=True, progressive=True); mime = 'image/jpeg'
         cache[p] = (f'data:{mime};base64,' + base64.b64encode(buf.getvalue()).decode(), im.size)
     return cache[p]
+def grade(im):
+    """test.html only: one house grade for all photos. Half-way grey-world white balance, slight warmth, calmer colour, lifted blacks."""
+    import numpy as np
+    a = np.asarray(im, dtype=np.float32) / 255
+    m = a.reshape(-1, 3).mean(0); a = a * (m.mean() / m) ** .5
+    a = a * np.array([1.03, 1.0, .95])
+    y = (a * [.2126, .7152, .0722]).sum(2, keepdims=True); a = y + (a - y) * .88
+    a = np.clip(a, 0, 1); a = .03 + .95 * (a - .125 * (a - a * a))
+    return Image.fromarray((np.clip(a, 0, 1) * 255 + .5).astype(np.uint8))
 def font_data(k, f):
     return 'data:font/woff2;base64,' + base64.b64encode(open(os.path.join(FONTS, f), 'rb').read()).decode()
 
